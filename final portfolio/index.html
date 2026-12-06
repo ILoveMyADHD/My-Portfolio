@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  index.html  -  the STRUCTURE (content) of the website.
+  Folder layout:
+     portfolio/
+       index.html        <- this file
+       css/style.css     <- all the looks (colors, spacing, hover effects)
+       js/script.js      <- tiny script, ONLY for the active menu highlight
+       images/profile.png <- your photo
+  Rule of thumb: HTML = what is on the page, CSS = how it looks.
+============================================================ -->
+<html lang="en"> <!-- lang tells browsers/screen readers the page is English -->
+<head>
+  <meta charset="UTF-8"> <!-- lets the page show all characters correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page fit phone screens -->
+  <meta name="description" content="Portfolio of Francis Dale E. Ravelo, IT student, technical writer and multi-language programmer."> <!-- text shown by search engines -->
+  <title>Francis Dale E. Ravelo | Portfolio</title> <!-- text on the browser tab -->
+
+  <!-- Fonts from Google: Sora (headings and text) and JetBrains Mono (small code-style labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- speeds up the font download -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap">
+  <!-- Font Awesome = the free icon library used for every icon (fa-solid / fa-brands classes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Our own stylesheet. Loaded LAST so it can override the libraries above -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===================== HEADER (top bar) =====================
+       Solid dark bar that stays on top while scrolling (made sticky in CSS). -->
+  <header class="site-header">
+
+    <!-- LOGO: an inline SVG drawing (a folded-corner square with the letter F) + the text FDR -->
+    <a href="#home" class="logo" aria-label="Francis Dale E. Ravelo - back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 4h17l7 7v17H4z"/>      <!-- the square with a cut corner -->
+        <path d="M11 23V11h9M11 17h7"/>    <!-- the letter F drawn with lines -->
+      </svg>
+      <span>FDR<b>.</b></span>             <!-- logo text; <b> colors the dot -->
+    </a>
+
+    <!-- NAVIGATION: each href="#id" scrolls to the section that has the same id -->
+    <nav class="nav" aria-label="Main">
+      <a href="#home"      class="active" title="Home">     <i class="fa-solid fa-house"></i>         <span>Home</span></a>
+      <a href="#about"     title="About">                   <i class="fa-solid fa-user"></i>          <span>About</span></a>
+      <a href="#education" title="Education">               <i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
+      <a href="#skills"    title="Skills">                  <i class="fa-solid fa-code"></i>          <span>Skills</span></a>
+      <a href="#projects"  title="Projects">                <i class="fa-solid fa-folder-open"></i>   <span>Projects</span></a>
+      <a href="#contact"   title="Contact">                 <i class="fa-solid fa-envelope"></i>      <span>Contact</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HOME (introduction) ===================== -->
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+
+        <!-- Left side: the words -->
+        <div class="hero-text">
+          <p class="tag"><i class="fa-solid fa-terminal"></i> hello, world</p>
+          <h1>Francis Dale E.<br><span class="accent">Ravelo</span></h1>
+          <p class="role"><i class="fa-solid fa-pen-nib"></i> Technical Writer &amp; Multi-Language Programmer</p>
+          <p class="lead">I am a 20-year-old IT student who enjoys making sense of intricate subjects and putting them on paper in a polished, professional way. Code is my other craft, and PHP, Python and C# are the languages I work in.</p>
+          <p class="lead">Away from the keyboard, my mind is usually somewhere among the stars, chasing the big questions about how the cosmos began and where it is heading.</p>
+
+          <!-- Two buttons: the first is filled (primary), the second only has a border (ghost) -->
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-solid"><i class="fa-solid fa-folder-open"></i> View my work</a>
+            <a href="#contact"  class="btn btn-ghost"><i class="fa-solid fa-paper-plane"></i> Contact me</a>
+          </div>
+
+          <!-- Quick social icons. target="_blank" opens a new tab; rel="noopener" is a safety setting for that -->
+          <div class="social">
+            <a href="https://github.com/dev.ravelo" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61585790862899" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="mailto:occ.ravelo.francisdale13@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="tel:09657930890" aria-label="Phone" title="Phone"><i class="fa-solid fa-phone"></i></a>
+          </div>
+        </div>
+
+        <!-- Right side: your photo inside a frame with corner brackets (drawn in CSS) -->
+        <div class="photo">
+          <div class="photo-frame">
+            <i class="fa-solid fa-user-astronaut ph" aria-hidden="true"></i> <!-- sits behind the photo as a placeholder -->
+            <img src="images/profile.png" alt="Photo of Francis Dale E. Ravelo">
+          </div>
+          <!-- Small status chip with a blinking dot (the blink is a CSS animation) -->
+          <p class="chip"><span class="dot"></span> Open to opportunities</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <!-- Every section starts with the same heading block: a small label + a big title -->
+        <header class="head">
+          <p class="tag"><i class="fa-solid fa-user"></i> 01 / about</p>
+          <h2>About me</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Hello! I'm <strong>Francis Dale E. Ravelo</strong>, a 20-year-old student at <strong>Opol Community College</strong>, studying in the <strong>College of Information Technology</strong>.</p>
+            <p>Documents are where I do my best work. I like collecting reliable sources, outlining ideas, refining the wording and adjusting the format until every page looks tidy, whether it is a research paper, a user guide or a project manual. A reader should never struggle to follow what I wrote.</p>
+            <p>I pick up new tools quickly and enjoy building working systems, such as my BARTER and QUEUE projects. My free time goes to rabbit holes about cosmology: relativity, dark matter, the life cycle of stars and why the universe looks the way it does.</p>
+
+            <!-- Interest chips: each has its own icon -->
+            <p class="tags interests">
+              <span><i class="fa-solid fa-file-lines"></i> Professional papers</span>
+              <span><i class="fa-solid fa-pen-nib"></i> Technical writing</span>
+              <span><i class="fa-solid fa-atom"></i> Theories</span>
+              <span><i class="fa-solid fa-user-astronaut"></i> Space</span>
+              <span><i class="fa-solid fa-code"></i> Programming</span>
+            </p>
+
+            <!-- Highlighted quote-style box for the dream -->
+            <div class="dream">
+              <h3><i class="fa-solid fa-star"></i> My dream</h3>
+              <p>My goal is to become an <strong>astronomer</strong> and spend my career studying the sky: how black holes bend space, how stars form and fade, how galaxies take shape, and why the universe keeps stretching. Ever since I first stared at a night sky full of stars, I have wanted to know what is truly out there.</p>
+              <p>Programming gives me a way to crunch data and build instruments for research, while writing lets me record findings and share them with people who were never in the lab. I want to be the one who both uncovers the discovery and makes it understandable to everyone else.</p>
+              <p>Each system I build and each paper I finish is practice for that future.</p>
+            </div>
+          </div>
+
+          <!-- Quick facts list: each row = icon + label + value -->
+          <ul class="facts">
+            <li><i class="fa-solid fa-cake-candles"></i><span>Age</span><strong>20 years old</strong></li>
+            <li><i class="fa-solid fa-building-columns"></i><span>School</span><strong>Opol Community College</strong></li>
+            <li><i class="fa-solid fa-laptop-code"></i><span>Course</span><strong>College of Information Technology</strong></li>
+            <li><i class="fa-solid fa-pen-nib"></i><span>Focus</span><strong>Technical writing and software</strong></li>
+            <li><i class="fa-solid fa-user-astronaut"></i><span>Dream</span><strong>Astronomer</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <section id="education" class="section">
+      <div class="wrap">
+        <header class="head">
+          <p class="tag"><i class="fa-solid fa-graduation-cap"></i> 02 / education</p>
+          <h2>Education</h2>
+        </header>
+
+        <!-- Timeline: a vertical line (drawn in CSS) with one item per school -->
+        <ol class="timeline">
+          <li>
+            <span class="node"><i class="fa-solid fa-book-open"></i></span> <!-- the round icon on the line -->
+            <div class="card">
+              <p class="label">Elementary</p>
+              <h3>East City Central School</h3>
+              <p class="honor"><i class="fa-solid fa-medal"></i> Achievement: With Honor</p>
+            </div>
+          </li>
+          <li>
+            <span class="node"><i class="fa-solid fa-school"></i></span>
+            <div class="card">
+              <p class="label">Secondary</p>
+              <h3>East Gusa National High School</h3>
+              <p class="muted"><i class="fa-solid fa-book"></i> General Academic Strand (GAS)</p>
+              <p class="honor"><i class="fa-solid fa-medal"></i> Achievement: With Honor</p>
+            </div>
+          </li>
+          <li>
+            <span class="node"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div class="card">
+              <p class="label">Tertiary</p>
+              <h3>Opol Community College</h3>
+              <p class="muted"><i class="fa-solid fa-laptop-code"></i> College of Information Technology</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS =====================
+         Three groups. To add a skill: copy one <li> and edit the icon, name and --lv (1 to 5 = level). -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <header class="head">
+          <p class="tag"><i class="fa-solid fa-code"></i> 03 / skills</p>
+          <h2>Skills</h2>
+        </header>
+
+        <div class="skill-grid">
+
+          <!-- Group 1: programming languages -->
+          <article class="card skill-box">
+            <h3><i class="fa-solid fa-terminal"></i> Programming languages</h3>
+            <ul class="skill-list">
+              <li><i class="fa-brands fa-php"></i>    <span>PHP</span>        <em class="meter" style="--lv:4"></em></li>
+              <li><i class="fa-brands fa-python"></i> <span>Python</span>     <em class="meter" style="--lv:3"></em></li>
+              <li><i class="fa-solid fa-code"></i>    <span>C#</span>         <em class="meter" style="--lv:3"></em></li>
+              <li><i class="fa-brands fa-java"></i>   <span>Java</span>       <em class="meter" style="--lv:3"></em></li>
+              <li><i class="fa-brands fa-js"></i>     <span>JavaScript</span> <em class="meter" style="--lv:3"></em></li>
+              <li><i class="fa-solid fa-database"></i><span>SQL</span>        <em class="meter" style="--lv:4"></em></li>
+            </ul>
+          </article>
+
+          <!-- Group 2: web development -->
+          <article class="card skill-box">
+            <h3><i class="fa-solid fa-globe"></i> Web development</h3>
+            <ul class="skill-list">
+              <li><i class="fa-brands fa-html5"></i>   <span>HTML</span>       <em class="meter" style="--lv:5"></em></li>
+              <li><i class="fa-brands fa-css3-alt"></i><span>CSS</span>        <em class="meter" style="--lv:4"></em></li>
+              <li><i class="fa-solid fa-mobile-screen"></i><span>Responsive design</span><em class="meter" style="--lv:4"></em></li>
+              <li><i class="fa-solid fa-server"></i>   <span>Back-end logic</span><em class="meter" style="--lv:4"></em></li>
+            </ul>
+          </article>
+
+          <!-- Group 3: writing and tools -->
+          <article class="card skill-box">
+            <h3><i class="fa-solid fa-toolbox"></i> Writing &amp; tools</h3>
+            <ul class="skill-list">
+              <li><i class="fa-solid fa-pen-nib"></i>    <span>Technical writing</span><em class="meter" style="--lv:5"></em></li>
+              <li><i class="fa-solid fa-file-lines"></i> <span>Documentation</span>   <em class="meter" style="--lv:4"></em></li>
+              <li><i class="fa-brands fa-git-alt"></i>   <span>Git</span>             <em class="meter" style="--lv:3"></em></li>
+              <li><i class="fa-brands fa-github"></i>    <span>GitHub</span>          <em class="meter" style="--lv:3"></em></li>
+              <li><i class="fa-solid fa-lightbulb"></i>  <span>Problem solving</span> <em class="meter" style="--lv:4"></em></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS =====================
+         Replace each GitHub link (YOUR-USERNAME/repo) with your real repository.
+         The tech tags are placeholders: edit them to match what you really used. -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <header class="head">
+          <p class="tag"><i class="fa-solid fa-folder-open"></i> 04 / projects</p>
+          <h2>Projects</h2>
+        </header>
+
+        <div class="proj-grid">
+
+          <!-- PROJECT 1: BARTER -->
+          <article class="card proj">
+            <span class="big-num">01</span> <!-- large faded number in the corner -->
+            <i class="fa-solid fa-arrow-right-arrow-left proj-icon"></i>
+            <h3>BARTER</h3>
+            <p class="muted">A knowledge exchange system for students of Opol Community College.</p>
+            <ul class="points">
+              <li><i class="fa-solid fa-check"></i> Students tutor each other</li>
+              <li><i class="fa-solid fa-check"></i> Pay the tutor after the session</li>
+              <li><i class="fa-solid fa-check"></i> Or trade proficiency in one subject for another</li>
+            </ul>
+            <p class="tags"><span>PHP</span><span>MySQL</span><span>Web system</span></p>
+            <div class="btn-row">
+              <a href="https://github.com/dev.ravelo/barter" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-github"></i> Source code</a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: QUEUE -->
+          <article class="card proj">
+            <span class="big-num">02</span>
+            <i class="fa-solid fa-people-line proj-icon"></i>
+            <h3>QUEUE</h3>
+            <p class="muted">A queuing system for the registrar that reduces crowding in the lanes.</p>
+            <ul class="points">
+              <li><i class="fa-solid fa-check"></i> Students are served in chronological order</li>
+              <li><i class="fa-solid fa-check"></i> Fewer people crowding the lanes</li>
+              <li><i class="fa-solid fa-check"></i> Faster, fairer service at the registrar</li>
+            </ul>
+            <p class="tags"><span>PHP</span><span>MySQL</span><span>Web system</span></p>
+            <div class="btn-row">
+              <a href="https://github.com/dev.ravelo/queue" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-github"></i> Source code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT =====================
+         The form uses action="mailto:..." so pressing Send opens the visitor's email app
+         with the message already filled in. No JavaScript and no server needed. -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <header class="head">
+          <p class="tag"><i class="fa-solid fa-envelope"></i> 05 / contact</p>
+          <h2>Get in touch</h2>
+        </header>
+
+        <div class="contact-grid">
+
+          <!-- Left: contact links, one row each -->
+          <div class="contact-info">
+            <p class="muted">Have a question, an idea or an opportunity? Send me a message or reach me through any of these.</p>
+            <a href="mailto:occ.ravelo.francisdale13@gmail.com" class="c-row"><i class="fa-solid fa-envelope"></i><span>Email<strong>occ.ravelo.francisdale13@gmail.com</strong></span></a>
+            <a href="tel:09657930890" class="c-row"><i class="fa-solid fa-phone"></i><span>Phone<strong>0965 793 0890</strong></span></a>
+            <a href="https://github.com/dev.ravelo" target="_blank" rel="noopener" class="c-row"><i class="fa-brands fa-github"></i><span>GitHub<strong>github.com/YOUR-USERNAME</strong></span></a>
+            <a href="https://www.facebook.com/profile.php?id=61585790862899" target="_blank" rel="noopener" class="c-row"><i class="fa-brands fa-facebook-f"></i><span>Facebook<strong>Francis Dale E. Ravelo</strong></span></a>
+          </div>
+
+          <!-- Right: the message form. "required" = browser blocks sending if the box is empty -->
+          <form class="card form" action="mailto:occ.ravelo.francisdale13@gmail.com" method="post" enctype="text/plain">
+            <h3><i class="fa-solid fa-comment-dots"></i> Send a message</h3>
+
+            <label for="name"><i class="fa-solid fa-user"></i> Your name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="email"><i class="fa-solid fa-at"></i> Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="subject"><i class="fa-solid fa-tag"></i> Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What is this about?">
+
+            <label for="message"><i class="fa-solid fa-message"></i> Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+            <button type="submit" class="btn btn-solid"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap foot-row">
+      <p>&copy; 2026 Francis Dale E. Ravelo. All rights reserved.</p>
+      <div class="social">
+        <a href="https://github.com/dev.ravelo" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61585790862899" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="mailto:occ.ravelo.francisdale13@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-top button: a plain link to #home, floating in the corner (position set in CSS) -->
+  <a href="#home" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+  <!-- The ONLY JavaScript: highlights the menu link of the section you are viewing -->
+  <script src="js/script.js"></script>
+</body>
+</html>
